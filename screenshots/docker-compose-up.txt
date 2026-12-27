@@ -1,0 +1,4 @@
+NAME                     IMAGE                  COMMAND                  SERVICE   CREATED              STATUS                   PORTS
+collaboratortool-api-1   collaboratortool-api   "uvicorn app.main:ap…"   api       3 minutes ago        Up 3 minutes (healthy)   8000/tcp
+collaboratortool-db-1    postgres:16            "docker-entrypoint.s…"   db        3 minutes ago        Up 3 minutes (healthy)   0.0.0.0:54329->5432/tcp, [::]:54329->5432/tcp
+collaboratortool-web-1   collaboratortool-web   "docker-entrypoint.s…"   web       About a minute ago   Up About a minute        0.0.0.0:8080->80/tcp, [::]:8080->80/tcp

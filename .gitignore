@@ -1,0 +1,11 @@
+.DS_Store
+.env
+uploads/
+apps/api/.venv/
+apps/api/.pytest_cache/
+apps/api/.mypy_cache/
+apps/api/.ruff_cache/
+apps/api/folio_api.egg-info/
+apps/web/node_modules/
+apps/web/dist/
+**/__pycache__/
