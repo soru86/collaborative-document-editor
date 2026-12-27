@@ -9,11 +9,13 @@ RUN npm run build
 # `npm run typecheck` and `npm run test` inside the web service.
 FROM node:22-alpine
 WORKDIR /app
-RUN apk add --no-cache nginx
+RUN apk add --no-cache nginx gettext
 COPY --from=build /app /app
-COPY nginx.conf /etc/nginx/http.d/default.conf
+COPY nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY docker-start.sh /docker-start.sh
 RUN mkdir -p /usr/share/nginx/html \
     && cp -R /app/dist/. /usr/share/nginx/html/ \
-    && mkdir -p /run/nginx
+    && mkdir -p /run/nginx /etc/nginx/http.d \
+    && chmod +x /docker-start.sh
 EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["/docker-start.sh"]
