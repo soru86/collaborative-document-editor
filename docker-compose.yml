@@ -19,6 +19,7 @@ services:
   api:
     build:
       context: ./apps/api
+      target: dev
     environment:
       DATABASE_URL: postgresql+psycopg://folio:folio@db:5432/folio
       TEST_DATABASE_URL: postgresql+psycopg://folio:folio@db:5432/folio_test
@@ -44,6 +45,7 @@ services:
   web:
     build:
       context: ./apps/web
+      target: dev
     ports:
       - "8080:80"
     depends_on:

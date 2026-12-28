@@ -57,6 +57,22 @@ docker compose exec web npm run test
 
 Pytest inside the API container uses `folio_test`, not the demo database. The same four commands also run on the host from `apps/api` and `apps/web`.
 
+## Docker images
+
+Each Dockerfile has two outputs:
+
+| Stage | Used by | Contents |
+|---|---|---|
+| `dev` | `docker compose` (`target: dev`) | App, tests, and development tools |
+| `production` | Render, and any build without `--target` | Only what the app needs to run |
+
+`production` must stay the last stage in each Dockerfile, because Render always builds the last one. To build the production images locally:
+
+```bash
+docker build --target production -t folio-api:prod apps/api
+docker build --target production -t folio-web:prod apps/web
+```
+
 ## Postman
 
 1. Import `postman/Folio.postman_collection.json`.
